@@ -3,6 +3,7 @@ package auth
 import (
 	"fmt"
 	"net/http"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
@@ -47,7 +48,7 @@ func (j *StreamJwtMiddleware) CheckAuth(c *gin.Context) {
 		return
 	}
 
-	if claims.Scope != c.Param("path") {
+	if strings.TrimPrefix(claims.Scope, "mikochi-stream-") != c.Param("path") {
 		c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
 			"err": "Expired token",
 		})

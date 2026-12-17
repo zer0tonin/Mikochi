@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"fmt"
 	"log"
 	"net/http"
 	"time"
@@ -149,7 +150,7 @@ func (a *AuthHandlers) StreamToken(c *gin.Context) {
 	jti := uuid.New().String()
 
 	claims := Claims{
-		Scope: c.Query("target"),
+		Scope: fmt.Sprintf("mikochi-stream-%s", c.Query("target")),
 		RegisteredClaims: jwt.RegisteredClaims{
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour * 24)),
 			Issuer:    "Mikochi",
